@@ -277,6 +277,106 @@ cd frontend && npm run lint
 - **Error Handling**: Domain exceptions with global middleware
 - **Modular Design**: Components are easy to extend and test
 
+## Roadmap
+
+### High Priority
+
+#### Persistence & Data Storage
+- [ ] Persistent document repository (SQLite/PostgreSQL) for document metadata
+- [ ] Conversation history storage for multi-turn conversations
+- [ ] Query caching to reduce redundant Ollama embedding calls
+
+#### Performance Optimization
+- [ ] Batch embedding generation (currently sequential)
+- [ ] Async embedding pipeline for parallel chunk processing
+- [ ] Connection pooling for Qdrant and database connections
+
+#### Reliability & Error Handling
+- [ ] Circuit breaker pattern for Ollama service failures
+- [ ] Fallback models when primary LLM fails
+- [ ] Graceful degradation with cached/partial results
+- [ ] Request retry queue for failed document processing
+
+### Medium Priority
+
+#### Enhanced Search & Retrieval
+- [ ] Hybrid search (semantic + keyword/BM25)
+- [ ] Multi-query expansion for better recall
+- [ ] Metadata filtering (date, document type, tags)
+- [ ] Cross-encoder reranking for improved precision
+
+#### Document Management
+- [ ] In-browser document preview (PDF/DOCX)
+- [ ] Metadata editing (tags, categories, notes)
+- [ ] Duplicate document detection
+- [ ] Incremental updates without full re-processing
+- [ ] Bulk operations (multi-select delete, tag, export)
+
+#### Agent Enhancements
+- [ ] Configurable retry limits via settings
+- [ ] Execution tracing for debugging agent flows
+- [ ] Model parameter control (temperature, top_k, top_p)
+- [ ] Custom system prompts per query
+
+#### Analytics & Monitoring
+- [ ] Query analytics dashboard
+- [ ] Document usage metrics
+- [ ] Performance monitoring (latency, accuracy)
+- [ ] Token counting and cost estimation
+
+### Nice to Have
+
+#### Advanced Document Processing
+- [ ] OCR support for scanned PDFs
+- [ ] Table extraction with structure preservation
+- [ ] Image analysis (multimodal)
+- [ ] Excel/CSV file support
+- [ ] Web page ingestion (URL crawling)
+
+#### User Experience
+- [ ] Markdown rendering with code blocks
+- [ ] Citation expansion (view full source context)
+- [ ] Copy to clipboard for answers/citations
+- [ ] Answer rating/feedback mechanism
+- [ ] Export conversations as PDF/Markdown
+- [ ] Dark mode theme
+
+#### Multi-User & Security
+- [ ] User authentication (OAuth2/JWT)
+- [ ] Multi-tenancy with isolated document spaces
+- [ ] Role-based access control (admin, editor, viewer)
+- [ ] Document-level permissions
+- [ ] Audit logging
+
+#### Advanced RAG Features
+- [ ] Knowledge graph integration
+- [ ] Agentic web search fallback
+- [ ] Multi-document synthesis and comparison
+- [ ] Follow-up question suggestions
+- [ ] Source confidence scoring
+
+#### Deployment & Operations
+- [ ] Docker Compose setup
+- [ ] Kubernetes manifests
+- [ ] Health dashboard UI
+- [ ] Backup/restore functionality
+- [ ] Model hot-swapping without restart
+
+### Quick Wins
+
+| Feature | Effort | Impact |
+|---------|--------|--------|
+| Copy answer to clipboard | Low | Medium |
+| Markdown rendering | Low | High |
+| Document count on home page | Low | Low |
+| Loading skeleton states | Low | Medium |
+| Query input history (arrow keys) | Low | Medium |
+| Configurable chunk size via UI | Medium | Medium |
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
 ## License
 
 MIT

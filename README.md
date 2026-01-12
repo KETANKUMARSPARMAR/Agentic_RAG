@@ -94,22 +94,115 @@ npm run dev
 
 ```
 Agentic_RAG/
+├── .env                        # Root environment variables
+├── .gitignore
+├── Makefile                    # Build & run commands
+├── README.md
+│
 ├── backend/                    # Python FastAPI Backend
+│   ├── .env                    # Backend environment config
+│   ├── pyproject.toml          # Python dependencies
+│   ├── qdrant_data/            # Vector database storage
 │   ├── src/
-│   │   ├── api/               # REST API routes
-│   │   ├── agents/            # LangGraph agent
-│   │   ├── application/       # Use cases & services
-│   │   ├── domain/            # Entities & interfaces
-│   │   ├── infrastructure/    # Adapters (QDrant, Ollama)
-│   │   └── config/            # Settings
+│   │   ├── main.py             # Application entry point
+│   │   ├── config/
+│   │   │   └── settings.py     # Configuration management
+│   │   ├── agents/             # LangGraph Agent System
+│   │   │   ├── graph.py        # Agent graph definition
+│   │   │   ├── state.py        # Agent state management
+│   │   │   ├── edges/
+│   │   │   │   └── routing.py  # Conditional edge routing
+│   │   │   └── nodes/
+│   │   │       ├── answer_generator.py    # Generate final answers
+│   │   │       ├── document_grader.py     # Grade document relevance
+│   │   │       ├── hallucination_checker.py # Verify answer accuracy
+│   │   │       ├── query_analyzer.py      # Analyze user queries
+│   │   │       ├── query_rewriter.py      # Rewrite queries for better retrieval
+│   │   │       └── retriever.py           # Retrieve relevant documents
+│   │   ├── api/                # REST API Layer
+│   │   │   ├── dependencies.py # Dependency injection
+│   │   │   ├── middleware/
+│   │   │   │   └── error_handler.py
+│   │   │   ├── routes/
+│   │   │   │   ├── chat.py     # Chat/query endpoints
+│   │   │   │   ├── documents.py # Document management
+│   │   │   │   └── health.py   # Health checks
+│   │   │   └── schemas/        # Pydantic models
+│   │   ├── application/        # Application Layer (Use Cases)
+│   │   │   ├── dto/            # Data Transfer Objects
+│   │   │   ├── services/
+│   │   │   │   └── chunking_service.py
+│   │   │   └── use_cases/
+│   │   │       ├── delete_document.py
+│   │   │       ├── ingest_document.py
+│   │   │       ├── list_documents.py
+│   │   │       └── query_documents.py
+│   │   ├── domain/             # Domain Layer (Core Business Logic)
+│   │   │   ├── entities/
+│   │   │   │   ├── chunk.py    # Document chunk entity
+│   │   │   │   └── document.py # Document entity
+│   │   │   ├── exceptions/
+│   │   │   │   └── domain_exceptions.py
+│   │   │   └── interfaces/     # Port definitions
+│   │   │       ├── document_parser.py
+│   │   │       ├── document_repository.py
+│   │   │       ├── embedding_service.py
+│   │   │       ├── llm_service.py
+│   │   │       └── vector_store.py
+│   │   └── infrastructure/     # Infrastructure Layer (Adapters)
+│   │       ├── container.py    # DI container setup
+│   │       ├── document_processing/
+│   │       │   ├── docx_parser.py
+│   │       │   ├── parser_factory.py
+│   │       │   ├── pdf_parser.py
+│   │       │   └── txt_parser.py
+│   │       ├── external_services/
+│   │       │   ├── ollama_embedding_service.py
+│   │       │   └── ollama_llm_service.py
+│   │       └── persistence/
+│   │           ├── in_memory_document_repo.py
+│   │           └── qdrant_vector_store.py
 │   └── tests/
-├── frontend/                   # Next.js Frontend
-│   ├── src/
-│   │   ├── app/               # App Router pages
-│   │   ├── components/        # React components
-│   │   ├── lib/               # API client & hooks
-│   │   └── types/             # TypeScript types
-└── README.md
+│       └── conftest.py
+│
+└── frontend/                   # Next.js Frontend
+    ├── .env                    # Frontend environment config
+    ├── package.json
+    ├── tailwind.config.ts
+    ├── tsconfig.json
+    └── src/
+        ├── app/                # Next.js App Router
+        │   ├── layout.tsx      # Root layout
+        │   ├── page.tsx        # Home page
+        │   ├── providers.tsx   # React Query provider
+        │   ├── globals.css     # Global styles
+        │   ├── chat/
+        │   │   └── page.tsx    # Chat interface page
+        │   └── documents/
+        │       └── page.tsx    # Document management page
+        ├── components/
+        │   ├── chat/
+        │   │   ├── ChatInterface.tsx
+        │   │   ├── CitationCard.tsx
+        │   │   └── MessageBubble.tsx
+        │   ├── documents/
+        │   │   ├── DocumentList.tsx
+        │   │   └── DocumentUploader.tsx
+        │   └── ui/             # Reusable UI components
+        │       ├── Button.tsx
+        │       ├── Card.tsx
+        │       ├── Input.tsx
+        │       └── LoadingSpinner.tsx
+        ├── lib/
+        │   ├── api/
+        │   │   ├── chat.ts     # Chat API client
+        │   │   ├── client.ts   # Base API client
+        │   │   └── documents.ts # Documents API client
+        │   └── hooks/
+        │       ├── useChat.ts  # Chat state hook
+        │       └── useDocuments.ts # Documents state hook
+        └── types/
+            └── index.ts        # TypeScript type definitions
 ```
 
 ## API Endpoints
